@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sensor Fit</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav><b>▰ &nbsp; Instrumentation</b> <span>OFFLINE TOOL</span></nav>
+        <h1>Sensor Fit</h1>
+        <p>
+          Calibrate a linear sensor from measured reference pairs. Inspect
+          residuals and export a C function for a microcontroller.
+        </p>
+      </div>
+    </header>
+    <main>
+      <form>
+        <h2>Inputs</h2>
+        <label class="wide"
+          >Raw, reference<textarea
+            rows="5"
+            name="data"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+100, 0
+260, 10.1
+420, 20
+580, 29.8
+740, 40.1</textarea></label
+        ><label
+          >New reading<input
+            type="number"
+            name="probe"
+            value="500"
+            min="-10000000"
+            max="10000000"
+            step="any"
+            required
+        /></label>
+        <div class="row">
+          <button type="reset">Reset example</button
+          ><button class="primary" type="submit">Update</button>
+        </div>
+      </form>
+      <article>
+        <section>
+          <div class="row">
+            <h2>Results</h2>
+            <div>
+              <button id="download" hidden>Save</button>
+              <button id="print">Print</button>
+            </div>
+          </div>
+          <div id="warning" role="alert"></div>
+          <div id="view" aria-live="polite"></div>
+        </section>
+        <section>
+          <h2>Try this</h2>
+          Paste one raw reading and one reference value per line, separated by a
+          comma. Change a reference and see how the residuals and R² respond.
+          <details>
+            <summary>Method and limits</summary>
+            <p>
+              Ordinary least squares fits reference = slope × raw + intercept.
+              RMSE uses all observations. A constant reference has no defined
+              R². The fitted line is a model of the provided range and may be
+              inaccurate outside it.
+            </p>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
